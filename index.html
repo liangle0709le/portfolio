@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f7f8f3" />
+  <title>梁家浩 · 个人主页</title>
+  <meta name="description" content="南京农业大学设施农业科学与工程专业学生，擅长温室设计与 3D 建模，目标跨专业至机械工程。" />
+  <link rel="icon" href="assets/mark.svg" />
+  <script>
+    // 不让浏览器在分类排版前抢先下载整屏以外的封面。
+    document.documentElement.classList.add('defer-media');
+    if (location.hash && location.hash !== '#hero') document.documentElement.classList.add('skip-hero');
+    window.addEventListener('DOMContentLoaded',()=>{
+      if (!document.querySelector('.cards.curated')) document.documentElement.classList.remove('defer-media','skip-hero');
+    });
+    if (!location.hash && performance.getEntriesByType('navigation')[0]?.type !== 'back_forward'
+        && !navigator.connection?.saveData && matchMedia('(prefers-reduced-motion:no-preference)').matches) {
+      document.documentElement.classList.add('opening');
+      window.addEventListener('DOMContentLoaded', () => {
+        setTimeout(() => document.documentElement.classList.remove('opening'), 1400);
+      });
+      const reelImage = new Image();
+      reelImage.src = 'assets/reel.webp?v=3';
+    }
+  </script>
+  <style>html.opening::before{content:"梁家浩";display:grid;place-items:center;font-size:6vmin;font-weight:bold;position:fixed;inset:0;z-index:300;background:#f7f8f3;pointer-events:none}</style>
+  <link rel="stylesheet" href="static/site.css?v=1" />
+  <script>
+    // 仅首页并行请求温室依赖，避免先等模型脚本加载再发现 Three.js。
+    if (!location.hash || location.hash === '#hero') {
+      const lib = document.createElement('link');
+      lib.rel = 'modulepreload';
+      lib.href = 'static/scene.js';
+      lib.fetchPriority = 'low';
+      document.head.append(lib);
+    }
+  </script>
+</head>
+<body>
+  <dialog id="intro" autofocus aria-label="作品集开场">
+    <div class="reel" aria-hidden="true"></div>
+    <div class="signature" aria-hidden="true">梁家浩<i>.</i><small>Jiahao Liang</small></div>
+    <button type="button" aria-label="跳过开场">跳过 <span>↗</span></button>
+  </dialog>
+
+  <script async src="static/intro.js?v=1"></script>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  
+  <header class="nav" id="nav">
+    <div class="container nav__inner">
+      <a href="#hero" class="nav__logo" aria-label="梁家浩 · 首页"><svg viewBox="0 0 42 34" aria-hidden="true"><path d="M1 29 15 5h7L8 29zm11 0L26 5h7L19 29zm11 0 9-15 9 15z"/></svg>LIANG JIAHAO</a>
+      <button class="nav__toggle" id="navToggle" aria-controls="navLinks" aria-label="打开菜单" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav__links" id="navLinks">
+        <a href="#projects">作品集</a>
+        <a href="#about">关于我</a>
+        <a href="#experience">个人经历</a>
+        <a href="#honors">个人荣誉</a>
+        <a href="#skills">技能</a>
+        <a href="#contact">联系我 ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    
+    <section id="hero" class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="identity">
+            <p class="school"><i></i> 南京农业大学　/　设施农业科学与工程</p>
+            <h1 class="hero__name">梁家浩<span>.</span></h1>
+            <p class="roman">Jiahao Liang</p>
+            <p class="hero__tagline">温室与机械设计 <b>·</b> 3D 建模 <b>·</b> 程序化影像</p>
+            <div class="hero__cta">
+              <a href="#projects" class="solid">查看作品 <span>↓</span></a>
+              <a id="watch" href="#collection-video"><span>↓</span> 浏览短片</a>
+            </div>
+          </div>
+          <figure class="exhibit">
+            <div class="stage">
+              <img src="assets/venlo-lite.webp" loading="lazy" width="1536" height="1024" alt="智能玻璃温室剖视概念图" />
+              <canvas tabindex="0" aria-label="三跨玻璃温室，拖动或使用方向键旋转，Home 键复位"></canvas>
+              <span class="ticks" aria-hidden="true"></span>
+            </div>
+            <figcaption>
+              <span id="figureLabel" aria-live="polite">智能玻璃温室 · <span class="still-label">概念图</span><span class="live-label">实时 3D</span></span>
+              <div class="model-tools" role="group" aria-label="温室模型控制">
+                <span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 8c-2 1-3 2.3-3 4 0 3.3 4.5 6 10 6s10-2.7 10-6-4.5-6-10-6h-2m3-3-3 3 3 3"/></svg>拖动旋转</span>
+                <button data-air aria-pressed="false">通风</button>
+                <button data-split aria-pressed="false">拆解</button>
+                <button data-home>复位</button>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="hero__stats">
+          <div class="stat"><span class="stat__num">39</span><span class="stat__label">项作品</span></div>
+          <div class="stat"><span class="stat__num">17</span><span class="stat__label">项荣誉</span></div>
+          <div class="stat"><span class="stat__num">3</span><span class="stat__label">段学生任职</span></div>
+          <div class="stat"><span class="stat__num">1</span><span class="stat__label">项国家专利</span></div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section id="projects" class="section">
+      <div class="container">
+        <h2 class="section__title reveal">
+          <span class="section__no">01 / PORTFOLIO</span>
+          <span class="section__cn">作品集</span>
+        </h2>
+        <div class="portfolio-bar reveal">
+          <div class="portfolio-filters" role="group" aria-label="作品分类筛选">
+            <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">全部 (39)</button>
+            <button type="button" class="filter-btn" data-filter="viz" aria-pressed="false">3D可视化项目 (25)</button>
+            <button type="button" class="filter-btn" data-filter="patent" aria-pressed="false">专利项目 (1)</button>
+            <button type="button" class="filter-btn" data-filter="interactive" aria-pressed="false">互动网站 (2)</button>
+            <button type="button" class="filter-btn" data-filter="video" aria-pressed="false">程序化视频 (11)</button>
+          </div>
+          <a href="https://liangle0709le.github.io/greenhouse-atlas/" target="_blank" rel="noopener" class="portfolio-hub-link">23 大温室拆解图谱总览 ↗</a>
+        </div>
+        <div class="cards">
+
+          <article class="card reveal" data-cat="viz">
+            <a href="https://liangle0709le.github.io/greenhouse-atlas/sims/quanjiao-greenhouse/" class="card__media" data-preview="https://liangle0709le.github.io/greenhouse-atlas/sims/quanjiao-greenhouse/" data-title="全椒基地 1536㎡ 智能玻璃温室">
+              <span class="card__badge">01 · 3D可视化项目</span>
+              <img src="assets/renders/quanjiao.webp" decoding="async" data-reference="assets/greenhouses/quanjiao.jpg" loading="lazy" alt="全椒基地 1536㎡ 智能玻璃温室 3D 交互拆解参考图" class="card__img" />
+              <span class="card__play"><span>点击预览 3D 交互</span></span>
+            </a>
+            <div class="card__body">
+              <h3 class="card__title">全椒基地 1536㎡ 智能玻璃温室</h3>
+              <p class="card__sub">QUANJIAO 1536m² VENLO GLASS GREENHOUSE</p>
+              <p class="card__desc">按南京农业大学园艺学院全椒基地 30 余张五大专业 CAD 施工图 1:1 还原，基于 Three.js 构建 8 大实时机械运动与全专业 3D 拆解系统。</p>
+              <div class="card__specs">
+                <div><span>尺度</span><strong>48.0m × 32.0m (1536 m²)</strong></div>
+                <div><span>标高</span><strong>檐高 6.0m / 外遮阳 7.53m</strong></div>
+                <div><span>结构</span><strong>6 主跨 × 8m（12 尖顶）</strong></div>
+                <div><span>亮点</span><strong>14 台马达 · 84 扇顶窗</strong></div>
+              </div>
+              <div class="card__tags">
+                <span class="tag">Three.js</span>
+                <span class="tag">CAD 1:1 还原</span>
+                <span class="tag">12 台负压风机</span>
+                <span class="tag">悬吊椰糠栽培</span>
+              </div>
+              <div class="card__links">
+                <button type="button" class="card__btn card__btn--primary" data-preview="https://liangle0709le.github.io/greenhouse-atlas/sims/quanjiao-greenhouse/" data-title="全椒基地 1536㎡ 智能玻璃温室">在线 3D 预览</button>
+                <a href="https://liangle0709le.github.io/greenhouse-atlas/sims/quanjiao-greenhouse/" target="_blank" rel="noopener" class="card__btn card__btn--ghost">新窗口打开 ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card reveal" data-cat="viz">
+            <a href="https://liangle0709le.github.io/greenhouse-atlas/sims/retractable-greenhouse-teardown/" class="card__media" data-preview="https://liangle0709le.github.io/greenhouse-atlas/sims/retractable-greenhouse-teardown/" data-title="抗台风伸缩避雨棚">
+              <span class="card__badge">02 · 3D可视化项目</span>
+              <img src="assets/renders/retractable.webp" decoding="async" data-reference="assets/greenhouses/retractable.jpg" loading="lazy" alt="抗台风伸缩避雨棚 3D 交互方案参考图" class="card__img" />
+              <span class="card__play"><span>点击预览 3D 交互</span></span>
+            </a>
+            <div class="card__body">
+              <h3 class="card__title">抗台风伸缩避雨棚</h3>
+              <p class="card__sub">TYPHOON-RESISTANT RETRACTABLE SHELTER</p>
+              <p class="card__desc">面向强风天气的可单向收拢避雨棚 3D 交互方案，支持棚膜 0%–100% 展开/收拢动画、迎风受风面积实时计算及 3.5m 独立黑色遮阳网控制。</p>
+              <div class="card__specs">
+                <div><span>尺度</span><strong>3 排 × 4m × 16m</strong></div>
+                <div><span>标高</span><strong>遮阳顶高 3.50m · 埋深 0.70m</strong></div>
+                <div><span>骨架</span><strong>Ø42×1.5 全焊骨架</strong></div>
+                <div><span>亮点</span><strong>棚膜可收拢 · 迎风 179.6 m²</strong></div>
+              </div>
+              <div class="card__tags">
+                <span class="tag">Three.js</span>
+                <span class="tag">抗台风结构</span>
+                <span class="tag">可伸缩棚膜</span>
+                <span class="tag">分段防虫网</span>
+              </div>
+              <div class="card__links">
+                <button type="button" class="card__btn card__btn--primary" data-preview="https://liangle0709le.github.io/greenhouse-atlas/sims/retractable-greenhouse-teardown/" data-title="抗台风伸缩避雨棚">在线 3D 预览</button>
+                <a href="https://liangle0709le.github.io/greenhouse-atlas/sims/retractable-greenhouse-teardown/" target="_blank" rel="noopener" class="card__btn card__btn--ghost">新窗口打开 ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card reveal" data-cat="viz">
+            <a href="https://liangle0709le.github.io/greenhouse-atlas/sims/glass-greenhouse-teardown/" class="card__media" data-preview="https://liangle0709le.github.io/greenhouse-atlas/sims/glass-greenhouse-teardown/" data-title="八连跨 Venlo 智能玻璃温室">
+              <span class="card__badge">03 · 3D可视化项目</span>
+              <img src="assets/renders/glass.webp" decoding="async" data-reference="assets/greenhouses/glass.jpg" loading="lazy" alt="八连跨 Venlo 智能玻璃温室 3D 拆解参考图" class="card__img" />
+              <span class="card__play"><span>点击预览 3D 交互</span></span>
+            </a>
+            <div class="card__body">
+              <h3 class="card__title">八连跨 Venlo 智能玻璃温室</h3>
+              <p class="card__sub">8-SPAN VENLO GLASS GREENHOUSE</p>
+              <p class="card__desc">经典荷兰纹洛型连栋玻璃温室，8 跨 × 4.0m 搭配 8m 焊接水平钢桁架、6.0m 外遮阳网架、64 扇棋盘交错顶天窗与湿帘-风机负压降温系统。</p>
+              <div class="card__specs">
+                <div><span>尺度</span><strong>32.0m × 32.0m (1024 m²)</strong></div>
+                <div><span>标高</span><strong>檐高 4.0m / 脊高 5.0m</strong></div>
+                <div><span>覆材</span><strong>高透钢化玻璃围护</strong></div>
+                <div><span>亮点</span><strong>64 扇交错顶天窗 + 8 风机</strong></div>
+              </div>
+              <div class="card__tags">
+                <span class="tag">Venlo 纹洛型</span>
+                <span class="tag">外遮阳 6m</span>
+                <span class="tag">湿帘降温</span>
+                <span class="tag">NY/T 2970</span>
+              </div>
+              <div class="card__links">
+                <button type="button" class="card__btn card__btn--primary" data-preview="https://liangle0709le.github.io/greenhouse-atlas/sims/glass-greenhouse-teardown/" data-title="八连跨 Venlo 智能玻璃温室">在线 3D 预览</button>
+                <a href="https://liangle0709le.github.io/greenhouse-atlas/sims/glass-greenhouse-teardown/" target="_blank" rel="noopener" class="card__btn card__btn--ghost">新窗口打开 ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card reveal" data-cat="viz">
+            <a href="https://liangle0709le.github.io/greenhouse-atlas/sims/solar-greenhouse-teardown/" class="card__media" data-preview="https://liangle0709le.github.io/greenhouse-atlas/sims/solar-greenhouse-teardown/" data-title="西北节能型日光温室">
+              <span class="card__badge">04 · 3D可视化项目</span>
+              <img src="assets/renders/solar.webp" decoding="async" data-reference="assets/greenhouses/solar.jpg" loading="lazy" alt="西北节能型日光温室 3D 拆解参考图" class="card__img" />
+              <span class="card__play"><span>点击预览 3D 交互</span></span>
+            </a>
+            <div class="card__body">
+              <h3 class="card__title">西北节能型日光温室</h3>
+              <p class="card__sub">CHINESE SOLAR GREENHOUSE</p>
+              <p class="card__desc">中国特色高效节能型温室，依靠南向精准采光弧面、580mm 聚苯板复合夹心保温后墙与昼卷夜铺机械外保温卷被，实现北方严寒低能耗越冬生产。</p>
+              <div class="card__specs">
+                <div><span>尺度</span><strong>64.9m × 8.7m (532 m²)</strong></div>
+                <div><span>标高</span><strong>脊高 4.00m · 36° 后坡</strong></div>
+                <div><span>覆材</span><strong>PO 棚膜 + 机械保温卷被</strong></div>
+                <div><span>亮点</span><strong>580mm 夹心保温砖墙</strong></div>
+              </div>
+              <div class="card__tags">
+                <span class="tag">北方越冬节能</span>
+                <span class="tag">墙体蓄热</span>
+                <span class="tag">24h 物理仿真</span>
+                <span class="tag">GB/T 51424</span>
+              </div>
+              <div class="card__links">
+                <button type="button" class="card__btn card__btn--primary" data-preview="https://liangle0709le.github.io/greenhouse-atlas/sims/solar-greenhouse-teardown/" data-title="西北节能型日光温室">在线 3D 预览</button>
+                <a href="https://liangle0709le.github.io/greenhouse-atlas/sims/solar-greenhouse-teardown/" target="_blank" rel="noopener" class="card__btn card__btn--ghost">新窗口打开 ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card reveal" data-cat="viz">
+            <a href="https://liangle0709le.github.io/greenhouse-atlas/sims/plastic-arch-greenhouse-teardown/" class="card__media" data-preview="https://liangle0709le.github.io/greenhouse-atlas/sims/plastic-arch-greenhouse-teardown/" data-title="单栋装配式塑料拱棚">
+              <span class="card__badge">05 · 3D可视化项目</span>
+              <img src="assets/renders/plastic-arch.webp" decoding="async" data-reference="assets/greenhouses/plastic-arch.jpg" loading="lazy" alt="单栋装配式塑料拱棚 GP-C1036 3D 拆解参考图" class="card__img" />
+              <span class="card__play"><span>点击预览 3D 交互</span></span>
+            </a>
+            <div class="card__body">
+              <h3 class="card__title">单栋装配式塑料拱棚</h3>
+              <p class="card__sub">SINGLE-SPAN PLASTIC ARCH (GP-C1036)</p>
+              <p class="card__desc">我国应用最广泛的经济型镀锌椭圆管单栋拱棚，矢跨比 0.18，配双侧 24V 电动卷膜通风与 40 目防虫网、6 垄银黑地膜高畦及膜下滴灌水肥一体化。</p>
+              <div class="card__specs">
+                <div><span>尺度</span><strong>10.0m × 40.0m (400 m²)</strong></div>
+                <div><span>标高</span><strong>肩高 1.8m / 脊高 3.6m</strong></div>
+                <div><span>覆材</span><strong>0.12mm PO 膜 + 40 道压膜线</strong></div>
+                <div><span>亮点</span><strong>双侧 24V 电动卷膜 + 滴灌</strong></div>
+              </div>
+              <div class="card__tags">
+                <span class="tag">GP-C1036</span>
+                <span class="tag">膜下滴灌</span>
+                <span class="tag">种植面积最广</span>
+                <span class="tag">GB/T 51057</span>
+              </div>
+              <div class="card__links">
+                <button type="button" class="card__btn card__btn--primary" data-preview="https://liangle0709le.github.io/greenhouse-atlas/sims/plastic-arch-greenhouse-teardown/" data-title="单栋装配式塑料拱棚">在线 3D 预览</button>
+                <a href="https://liangle0709le.github.io/greenhouse-atlas/sims/plastic-arch-greenhouse-teardown/" target="_blank" rel="noopener" class="card__btn card__btn--ghost">新窗口打开 ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card reveal" data-cat="viz">
+            <a href="https://liangle0709le.github.io/greenhouse-atlas/sims/multispan-film-greenhouse-teardown/" class="card__media" data-preview="https://liangle0709le.github.io/greenhouse-atlas/sims/multispan-film-greenhouse-teardown/" data-title="8430 双层充气连栋薄膜温室">
+              <span class="card__badge">06 · 3D可视化项目</span>
+              <img src="assets/renders/multispan-film.webp" decoding="async" data-reference="assets/greenhouses/multispan-film.jpg" loading="lazy" alt="8430 双层充气连栋薄膜温室 3D 拆解参考图" class="card__img" />
+              <span class="card__play"><span>点击预览 3D 交互</span></span>
+            </a>
+            <div class="card__body">
+              <h3 class="card__title">8430 双层充气连栋薄膜温室</h3>
+              <p class="card__sub">8430 DOUBLE-INFLATABLE FILM HOUSE</p>
+              <p class="card__desc">经典 8430 规格 4 连跨薄膜温室，内外双层 PO 膜智能鼓风保压形成空气隔热气枕（K 值降至 3.7），配 5 道冷弯梯形天沟与 8 列移动潮汐育苗床。</p>
+              <div class="card__specs">
+                <div><span>尺度</span><strong>32.0m × 28.0m (896 m²)</strong></div>
+                <div><span>标高</span><strong>檐高 3.5m / 脊高 5.3m</strong></div>
+                <div><span>覆材</span><strong>双层充气 PO 膜 (150Pa)</strong></div>
+                <div><span>亮点</span><strong>充气隔热层节能 40%</strong></div>
+              </div>
+              <div class="card__tags">
+                <span class="tag">8430 规格</span>
+                <span class="tag">双膜充气</span>
+                <span class="tag">潮汐育苗床</span>
+                <span class="tag">商业育苗主力</span>
+              </div>
+              <div class="card__links">
+                <button type="button" class="card__btn card__btn--primary" data-preview="https://liangle0709le.github.io/greenhouse-atlas/sims/multispan-film-greenhouse-teardown/" data-title="8430 双层充气连栋薄膜温室">在线 3D 预览</button>
+                <a href="https://liangle0709le.github.io/greenhouse-atlas/sims/multispan-film-greenhouse-teardown/" target="_blank" rel="noopener" class="card__btn card__btn--ghost">新窗口打开 ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card reveal" data-cat="viz">
+            <a href="https://liangle0709le.github.io/greenhouse-atlas/sims/pc-sheet-greenhouse-teardown/" class="card__media" data-preview="https://liangle0709le.github.io/greenhouse-atlas/sims/pc-sheet-greenhouse-teardown/" data-title="PC 阳光板宽跨连栋温室">
+              <span class="card__badge">07 · 3D可视化项目</span>
+              <img src="assets/renders/pc-sheet.webp" decoding="async" data-reference="assets/greenhouses/pc-sheet.jpg" loading="lazy" alt="PC 阳光板宽跨连栋温室 3D 拆解参考图" class="card__img" />
+              <span class="card__play"><span>点击预览 3D 交互</span></span>
+            </a>
+            <div class="card__body">
+              <h3 class="card__title">PC 阳光板宽跨连栋温室</h3>
+              <p class="card__sub">WIDE-GABLE 10MM PC SHEET HOUSE</p>
+              <p class="card__desc">3 连跨 × 9.6m 宽跨人字钢桁架屋面，覆盖 10mm 双层中空聚碳酸酯阳光板，集成 3 跨悬挂式轨道行走微喷灌机与周边螺旋翅片管热水采暖。</p>
+              <div class="card__specs">
+                <div><span>尺度</span><strong>28.8m × 24.0m (691 m²)</strong></div>
+                <div><span>标高</span><strong>檐高 4.5m / 脊高 6.6m</strong></div>
+                <div><span>覆材</span><strong>10mm 中空 PC (K=2.95)</strong></div>
+                <div><span>亮点</span><strong>轨道喷灌车 + 翅片管</strong></div>
+              </div>
+              <div class="card__tags">
+                <span class="tag">PC 阳光板</span>
+                <span class="tag">保温抗雹</span>
+                <span class="tag">行走喷灌机</span>
+                <span class="tag">JG/T 116</span>
+              </div>
+              <div class="card__links">
+                <button type="button" class="card__btn card__btn--primary" data-preview="https://liangle0709le.github.io/greenhouse-atlas/sims/pc-sheet-greenhouse-teardown/" data-title="PC 阳光板宽跨连栋温室">在线 3D 预览</button>
+                <a href="https://liangle0709le.github.io/greenhouse-atlas/sims/pc-sheet-greenhouse-teardown/" target="_blank" rel="noopener" class="card__btn card__btn--ghost">新窗口打开 ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card reveal" data-cat="viz">
+            <a href="https://liangle0709le.github.io/greenhouse-atlas/sims/sawtooth-greenhouse-teardown/" class="card__media" data-preview="https://liangle0709le.github.io/greenhouse-atlas/sims/sawtooth-greenhouse-teardown/" data-title="热带锯齿形连栋温室">
+              <span class="card__badge">08 · 3D可视化项目</span>
+              <img src="assets/renders/sawtooth.webp" decoding="async" data-reference="assets/greenhouses/sawtooth.jpg" loading="lazy" alt="热带锯齿形连栋温室 3D 拆解参考图" class="card__img" />
+              <span class="card__play"><span>点击预览 3D 交互</span></span>
+            </a>
+            <div class="card__body">
+              <h3 class="card__title">热带锯齿形连栋温室</h3>
+              <p class="card__sub">TROPICAL SAWTOOTH GREENHOUSE</p>
+              <p class="card__desc">专为高温高湿气候设计的 4.5m 高檐非对称锯齿连栋温室，4 跨屋顶设 1.45m 连续垂直排风立窗与防雨挑檐，利用烟囱效应配合 6.0MPa 高压微雾降温。</p>
+              <div class="card__specs">
+                <div><span>尺度</span><strong>32.0m × 24.0m (768 m²)</strong></div>
+                <div><span>标高</span><strong>檐高 4.5m / 锯齿高 6.1m</strong></div>
+                <div><span>覆材</span><strong>非对称弧形 PO 膜 + 50 目网</strong></div>
+                <div><span>亮点</span><strong>1.45m 垂直立窗 + 6MPa 微雾</strong></div>
+              </div>
+              <div class="card__tags">
+                <span class="tag">热带自然排热</span>
+                <span class="tag">烟囱效应</span>
+                <span class="tag">高压微雾</span>
+                <span class="tag">NY/T 2132</span>
+              </div>
+              <div class="card__links">
+                <button type="button" class="card__btn card__btn--primary" data-preview="https://liangle0709le.github.io/greenhouse-atlas/sims/sawtooth-greenhouse-teardown/" data-title="热带锯齿形连栋温室">在线 3D 预览</button>
+                <a href="https://liangle0709le.github.io/greenhouse-atlas/sims/sawtooth-greenhouse-teardown/" target="_blank" rel="noopener" class="card__btn card__btn--ghost">新窗口打开 ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card reveal" data-cat="viz">
+            <a href="https://liangle0709le.github.io/greenhouse-atlas/sims/photovoltaic-greenhouse-teardown/" class="card__media" data-preview="https://liangle0709le.github.io/greenhouse-atlas/sims/photovoltaic-greenhouse-teardown/" data-title="农光互补光伏温室">
+              <span class="card__badge">09 · 3D可视化项目</span>
+              <img src="assets/renders/photovoltaic.webp" decoding="async" data-reference="assets/greenhouses/photovoltaic.jpg" loading="lazy" alt="农光互补光伏温室 3D 拆解参考图" class="card__img" />
+              <span class="card__play"><span>点击预览 3D 交互</span></span>
+            </a>
+            <div class="card__body">
+              <h3 class="card__title">农光互补光伏温室</h3>
+              <p class="card__sub">AGRIVOLTAIC PV GREENHOUSE</p>
+              <p class="card__desc">不对称南向 27.4° 最佳发电倾角屋面，50% 棋盘式铺设 72 块 550Wp 双玻单晶硅光伏组件（日均发电 196 kWh），配 40kW 逆变储能与棚下食用菌栽培。</p>
+              <div class="card__specs">
+                <div><span>尺度</span><strong>28.0m × 28.8m (806 m²)</strong></div>
+                <div><span>标高</span><strong>檐高 3.6m / 南坡 27.4°</strong></div>
+                <div><span>覆材</span><strong>50% 棋盘双玻光伏 + 北玻璃</strong></div>
+                <div><span>亮点</span><strong>39.6 kWp 光伏 + 50kWh 储能</strong></div>
+              </div>
+              <div class="card__tags">
+                <span class="tag">棚上发电棚下种菇</span>
+                <span class="tag">光储一体</span>
+                <span class="tag">LED 补光</span>
+                <span class="tag">GB 50797</span>
+              </div>
+              <div class="card__links">
+                <button type="button" class="card__btn card__btn--primary" data-preview="https://liangle0709le.github.io/greenhouse-atlas/sims/photovoltaic-greenhouse-teardown/" data-title="农光互补光伏温室">在线 3D 预览</button>
+                <a href="https://liangle0709le.github.io/greenhouse-atlas/sims/photovoltaic-greenhouse-teardown/" target="_blank" rel="noopener" class="card__btn card__btn--ghost">新窗口打开 ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card reveal" data-cat="viz">
+            <a href="https://liangle0709le.github.io/greenhouse-atlas/sims/geodesic-dome-greenhouse-teardown/" class="card__media" data-preview="https://liangle0709le.github.io/greenhouse-atlas/sims/geodesic-dome-greenhouse-teardown/" data-title="仿生鸟巢球形温室">
+              <span class="card__badge">10 · 3D可视化项目</span>
+              <img src="assets/renders/geodesic-dome.webp" decoding="async" data-reference="assets/greenhouses/geodesic-dome.jpg" loading="lazy" alt="仿生鸟巢球形温室 3D 拆解参考图" class="card__img" />
+              <span class="card__play"><span>点击预览 3D 交互</span></span>
+            </a>
+            <div class="card__body">
+              <h3 class="card__title">仿生鸟巢球形温室</h3>
+              <p class="card__sub">GEODESIC BIRD-NEST DOME</p>
+              <p class="card__desc">受蜂巢与鸟巢启发的 0.65m 双层测地线空间桁架穹顶，无内部立柱、抗 11 级大风；内置 18 座 3.4m 高立体气雾培塔与中央 45m³ 蓄热水池，综合节能 50%。</p>
+              <div class="card__specs">
+                <div><span>尺度</span><strong>Φ24.0m (452 m² / 3320 m³)</strong></div>
+                <div><span>标高</span><strong>顶高 11.4m 无立柱穹顶</strong></div>
+                <div><span>覆材</span><strong>测地线三角 ETFE/PO 覆膜</strong></div>
+                <div><span>亮点</span><strong>18 座气雾培塔 + 45m³ 水池</strong></div>
+              </div>
+              <div class="card__tags">
+                <span class="tag">双层网壳穹顶</span>
+                <span class="tag">立体气雾培</span>
+                <span class="tag">抗 11 级风</span>
+                <span class="tag">JGJ 7-2010</span>
+              </div>
+              <div class="card__links">
+                <button type="button" class="card__btn card__btn--primary" data-preview="https://liangle0709le.github.io/greenhouse-atlas/sims/geodesic-dome-greenhouse-teardown/" data-title="仿生鸟巢球形温室">在线 3D 预览</button>
+                <a href="https://liangle0709le.github.io/greenhouse-atlas/sims/geodesic-dome-greenhouse-teardown/" target="_blank" rel="noopener" class="card__btn card__btn--ghost">新窗口打开 ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card reveal" data-cat="viz">
+            <a href="https://liangle0709le.github.io/greenhouse-atlas/sims/semiclosed-greenhouse-teardown/" class="card__media" data-preview="https://liangle0709le.github.io/greenhouse-atlas/sims/semiclosed-greenhouse-teardown/" data-title="半封闭式智能温室（Ultra-Clima）">
+              <span class="card__badge">11 · 3D可视化项目</span>
+              <img src="assets/renders/semiclosed.webp" decoding="async" data-reference="assets/greenhouses/semiclosed.jpg" loading="lazy" alt="半封闭式智能温室 Ultra-Clima 3D 拆解参考图" class="card__img" />
+              <span class="card__play"><span>点击预览 3D 交互</span></span>
+            </a>
+            <div class="card__body">
+              <h3 class="card__title">半封闭式智能温室（Ultra-Clima）</h3>
+              <p class="card__sub">SEMI-CLOSED ULTRA-CLIMA GREENHOUSE</p>
+              <p class="card__desc">西端独立气候处理廊道集成湿帘、混风阀、换热盘管与高压风机，通过底部透明打孔送风管向作物冠层正压均匀送风，显著防虫并提升 CO₂ 利用率。</p>
+              <div class="card__specs">
+                <div><span>尺度</span><strong>38.4m × 28.0m (1075 m²)</strong></div>
+                <div><span>标高</span><strong>檐高 6.0m / 脊高 7.2m</strong></div>
+                <div><span>覆材</span><strong>钢化玻璃 + 超压小天窗</strong></div>
+                <div><span>亮点</span><strong>正压气候廊道 + 打孔送风管</strong></div>
+              </div>
+              <div class="card__tags">
+                <span class="tag">Ultra-Clima</span>
+                <span class="tag">正压送风</span>
+                <span class="tag">CO₂ 富集</span>
+                <span class="tag">NEN 3859</span>
+              </div>
+              <div class="card__links">
+                <button type="button" class="card__btn card__btn--primary" data-preview="https://liangle0709le.github.io/greenhouse-atlas/sims/semiclosed-greenhouse-teardown/" data-title="半封闭式智能温室（Ultra-Clima）">在线 3D 预览</button>
+                <a href="https://liangle0709le.github.io/greenhouse-atlas/sims/semiclosed-greenhouse-teardown/" target="_blank" rel="noopener" class="card__btn card__btn--ghost">新窗口打开 ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card reveal" data-cat="viz">
+            <a href="https://liangle0709le.github.io/greenhouse-atlas/sims/openroof-greenhouse-teardown/" class="card__media" data-preview="https://liangle0709le.github.io/greenhouse-atlas/sims/openroof-greenhouse-teardown/" data-title="开顶式敞篷连栋温室（Cabrio）">
+              <span class="card__badge">12 · 3D可视化项目</span>
+              <img src="assets/renders/openroof.webp" decoding="async" data-reference="assets/greenhouses/openroof.jpg" loading="lazy" alt="开顶式敞篷连栋温室 Cabrio 3D 拆解参考图" class="card__img" />
+              <span class="card__play"><span>点击预览 3D 交互</span></span>
+            </a>
+            <div class="card__body">
+              <h3 class="card__title">开顶式敞篷连栋温室（Cabrio）</h3>
+              <p class="card__sub">CABRIO OPEN-ROOF GREENHOUSE</p>
+              <p class="card__desc">双坡玻璃屋面绕天沟铰链可向上大角度折叠开启达 85%，一键切换露天自然光照与炼苗模式，配轨道行走喷灌臂与风雨传感自动合拢保护。</p>
+              <div class="card__specs">
+                <div><span>尺度</span><strong>28.8m × 24.0m (691 m²)</strong></div>
+                <div><span>标高</span><strong>檐高 4.5m / 脊高 6.6m</strong></div>
+                <div><span>覆材</span><strong>铰接可折叠玻璃/PC 屋面</strong></div>
+                <div><span>亮点</span><strong>85% 屋面大角度开启炼苗</strong></div>
+              </div>
+              <div class="card__tags">
+                <span class="tag">Cabrio 开顶</span>
+                <span class="tag">露天炼苗</span>
+                <span class="tag">潮汐苗床</span>
+                <span class="tag">EN 13031-1</span>
+              </div>
+              <div class="card__links">
+                <button type="button" class="card__btn card__btn--primary" data-preview="https://liangle0709le.github.io/greenhouse-atlas/sims/openroof-greenhouse-teardown/" data-title="开顶式敞篷连栋温室（Cabrio）">在线 3D 预览</button>
+                <a href="https://liangle0709le.github.io/greenhouse-atlas/sims/openroof-greenhouse-teardown/" target="_blank" rel="noopener" class="card__btn card__btn--ghost">新窗口打开 ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card reveal" data-cat="viz">
+            <a href="https://liangle0709le.github.io/greenhouse-atlas/sims/vertical-farm-greenhouse-teardown/" class="card__media" data-preview="https://liangle0709le.github.io/greenhouse-atlas/sims/vertical-farm-greenhouse-teardown/" data-title="人工光垂直植物工厂与集装箱温室">
+              <span class="card__badge">13 · 3D可视化项目</span>
+              <img src="assets/renders/vertical-farm.webp" decoding="async" data-reference="assets/greenhouses/vertical-farm.jpg" loading="lazy" alt="人工光垂直植物工厂与集装箱温室 3D 拆解参考图" class="card__img" />
+              <span class="card__play"><span>点击预览 3D 交互</span></span>
+            </a>
+            <div class="card__body">
+              <h3 class="card__title">人工光垂直植物工厂与集装箱温室</h3>
+              <p class="card__sub">PFAL VERTICAL FARM &amp; CONTAINER</p>
+              <p class="card__desc">同场构建 216 m² 洁净保温库板 6 层垂直植物工厂与 40 尺标准移动集装箱模块，集成 16h 全光谱 LED 阵列、多层 NFT 水培闭环、洁净空调与 CO₂ 精准补气。</p>
+              <div class="card__specs">
+                <div><span>尺度</span><strong>18.0m × 12.0m + 40 尺箱</strong></div>
+                <div><span>标高</span><strong>库高 5.2m · 6 层栽培架</strong></div>
+                <div><span>覆材</span><strong>100mm 聚氨酯洁净库板</strong></div>
+                <div><span>亮点</span><strong>6 层 LED 补光 + 40 尺移动箱</strong></div>
+              </div>
+              <div class="card__tags">
+                <span class="tag">垂直植物工厂</span>
+                <span class="tag">40 尺集装箱</span>
+                <span class="tag">多层 NFT 水培</span>
+                <span class="tag">GB 50073</span>
+              </div>
+              <div class="card__links">
+                <button type="button" class="card__btn card__btn--primary" data-preview="https://liangle0709le.github.io/greenhouse-atlas/sims/vertical-farm-greenhouse-teardown/" data-title="人工光垂直植物工厂与集装箱温室">在线 3D 预览</button>
+                <a href="https://liangle0709le.github.io/greenhouse-atlas/sims/vertical-farm-greenhouse-teardown/" target="_blank" rel="noopener" class="card__btn card__btn--ghost">新窗口打开 ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card reveal" data-cat="viz">
+            <a href="https://liangle0709le.github.io/greenhouse-atlas/sims/yinyang-greenhouse-teardown/" class="card__media" data-preview="https://liangle0709le.github.io/greenhouse-atlas/sims/yinyang-greenhouse-teardown/" data-title="阴阳棚双面坡复合日光温室">
+              <span class="card__badge">14 · 3D可视化项目</span>
+              <img src="assets/renders/yinyang.webp" decoding="async" data-reference="assets/greenhouses/yinyang.jpg" loading="lazy" alt="阴阳棚双面坡复合日光温室 3D 拆解参考图" class="card__img" />
+              <span class="card__play"><span>点击预览 3D 交互</span></span>
+            </a>
+            <div class="card__body">
+              <h3 class="card__title">阴阳棚双面坡复合日光温室</h3>
+              <p class="card__sub">YIN-YANG DUAL-SLOPE SOLAR HOUSE</p>
+              <p class="card__desc">在传统日光温室北墙背面增建半拱“阴棚”，南北共享 600mm 三层复合蓄热砖墙，南阳棚种反季节番茄、北阴棚养多层食用菌，土地利用率提升 66.7%。</p>
+              <div class="card__specs">
+                <div><span>尺度</span><strong>50.0m × 15.6m (780 m²)</strong></div>
+                <div><span>标高</span><strong>阳脊 4.2m / 阴脊 3.2m</strong></div>
+                <div><span>覆材</span><strong>阳棚 PO 膜卷被 + 阴棚遮光膜</strong></div>
+                <div><span>亮点</span><strong>600mm 共享中置蓄热砖墙</strong></div>
+              </div>
+              <div class="card__tags">
+                <span class="tag">一墙两棚</span>
+                <span class="tag">共享蓄热墙</span>
+                <span class="tag">食用菌栽培</span>
+                <span class="tag">NY/T 3223</span>
+              </div>
+              <div class="card__links">
+                <button type="button" class="card__btn card__btn--primary" data-preview="https://liangle0709le.github.io/greenhouse-atlas/sims/yinyang-greenhouse-teardown/" data-title="阴阳棚双面坡复合日光温室">在线 3D 预览</button>
+                <a href="https://liangle0709le.github.io/greenhouse-atlas/sims/yinyang-greenhouse-teardown/" target="_blank" rel="noopener" class="card__btn card__btn--ghost">新窗口打开 ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card reveal" data-cat="viz">
+            <a href="https://liangle0709le.github.io/greenhouse-atlas/sims/walipini-greenhouse-teardown/" class="card__media" data-preview="https://liangle0709le.github.io/greenhouse-atlas/sims/walipini-greenhouse-teardown/" data-title="半地下下沉式地热温室（Walipini）">
+              <span class="card__badge">15 · 3D可视化项目</span>
+              <img src="assets/renders/walipini.webp" decoding="async" data-reference="assets/greenhouses/walipini.jpg" loading="lazy" alt="半地下下沉式地热温室 Walipini 3D 拆解参考图" class="card__img" />
+              <span class="card__play"><span>点击预览 3D 交互</span></span>
+            </a>
+            <div class="card__body">
+              <h3 class="card__title">半地下下沉式地热温室（Walipini）</h3>
+              <p class="card__sub">WALIPINI EARTH-SHELTERED HOUSE</p>
+              <p class="card__desc">将种植面下挖 2.2m 嵌入深层恒温土层，仅 28° 南向双层采光屋顶露出地面，配合碎石盲沟、阶梯缓冲入口与 26 只黑色蓄水热容桶，供暖节能率达 74%–86%。</p>
+              <div class="card__specs">
+                <div><span>尺度</span><strong>24.0m × 8.0m (192 m²)</strong></div>
+                <div><span>标高</span><strong>下挖 2.2m / 露地 1.6m</strong></div>
+                <div><span>覆材</span><strong>28° 单坡双层采光 PC 顶</strong></div>
+                <div><span>亮点</span><strong>2.2m 深层土壤恒温托底</strong></div>
+              </div>
+              <div class="card__tags">
+                <span class="tag">Walipini</span>
+                <span class="tag">地热恒温</span>
+                <span class="tag">蓄水热容桶</span>
+                <span class="tag">高寒低能耗</span>
+              </div>
+              <div class="card__links">
+                <button type="button" class="card__btn card__btn--primary" data-preview="https://liangle0709le.github.io/greenhouse-atlas/sims/walipini-greenhouse-teardown/" data-title="半地下下沉式地热温室（Walipini）">在线 3D 预览</button>
+                <a href="https://liangle0709le.github.io/greenhouse-atlas/sims/walipini-greenhouse-teardown/" target="_blank" rel="noopener" class="card__btn card__btn--ghost">新窗口打开 ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card reveal" data-cat="viz">
+            <a href="https://liangle0709le.github.io/greenhouse-atlas/sims/gothic-arch-greenhouse-teardown/" class="card__media" data-preview="https://liangle0709le.github.io/greenhouse-atlas/sims/gothic-arch-greenhouse-teardown/" data-title="哥特式尖拱高雪载温室">
+              <span class="card__badge">16 · 3D可视化项目</span>
+              <img src="assets/renders/gothic-arch.webp" decoding="async" data-reference="assets/greenhouses/gothic-arch.jpg" loading="lazy" alt="哥特式尖拱高雪载温室 3D 拆解参考图" class="card__img" />
+              <span class="card__play"><span>点击预览 3D 交互</span></span>
+            </a>
+            <div class="card__body">
+              <h3 class="card__title">哥特式尖拱高雪载温室</h3>
+              <p class="card__sub">GOTHIC ARCH HIGH-SNOW GREENHOUSE</p>
+              <p class="card__desc">采用双弦镀锌钢管哥特尖拱桁架（额定抗雪载 ≥ 0.85 kN/m²），优异的排雪坡度与冷凝水顺壁导流能力有效防止滴露病害，配翅片管与热风炉采暖及高架草莓槽。</p>
+              <div class="card__specs">
+                <div><span>尺度</span><strong>36.0m × 12.0m (432 m²)</strong></div>
+                <div><span>标高</span><strong>檐高 2.4m / 尖脊 5.6m</strong></div>
+                <div><span>覆材</span><strong>抗滴露流滴 PE 膜</strong></div>
+                <div><span>亮点</span><strong>0.85 kN/m² 高抗雪载尖拱</strong></div>
+              </div>
+              <div class="card__tags">
+                <span class="tag">哥特尖拱</span>
+                <span class="tag">高雪载排雪</span>
+                <span class="tag">防结露滴水</span>
+                <span class="tag">GB/T 51424</span>
+              </div>
+              <div class="card__links">
+                <button type="button" class="card__btn card__btn--primary" data-preview="https://liangle0709le.github.io/greenhouse-atlas/sims/gothic-arch-greenhouse-teardown/" data-title="哥特式尖拱高雪载温室">在线 3D 预览</button>
+                <a href="https://liangle0709le.github.io/greenhouse-atlas/sims/gothic-arch-greenhouse-teardown/" target="_blank" rel="noopener" class="card__btn card__btn--ghost">新窗口打开 ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card reveal" data-cat="viz">
+            <a href="https://liangle0709le.github.io/greenhouse-atlas/sims/widespan-greenhouse-teardown/" class="card__media" data-preview="https://liangle0709le.github.io/greenhouse-atlas/sims/widespan-greenhouse-teardown/" data-title="宽跨人字形大跨度玻璃温室">
+              <span class="card__badge">17 · 3D可视化项目</span>
+              <img src="assets/renders/widespan.webp" decoding="async" data-reference="assets/greenhouses/widespan.jpg" loading="lazy" alt="宽跨人字形大跨度玻璃温室 Wide-Span 3D 拆解参考图" class="card__img" />
+              <span class="card__play"><span>点击预览 3D 交互</span></span>
+            </a>
+            <div class="card__body">
+              <h3 class="card__title">宽跨人字形大跨度玻璃温室</h3>
+              <p class="card__sub">WIDE-SPAN GABLE GLASS GREENHOUSE</p>
+              <p class="card__desc">2 跨 × 18.0m 超宽无柱大三角空间钢桁架，26° 大倾角钢化玻璃屋面在冬季低太阳角下透光率超 86%，集成双向屋脊大开启天窗、铝箔保温幕与移动潮汐苗床。</p>
+              <div class="card__specs">
+                <div><span>尺度</span><strong>36.0m × 24.0m (864 m²)</strong></div>
+                <div><span>标高</span><strong>檐高 4.5m / 脊高 8.9m</strong></div>
+                <div><span>覆材</span><strong>26° 大倾角钢化玻璃</strong></div>
+                <div><span>亮点</span><strong>18m 超宽无柱大三角桁架</strong></div>
+              </div>
+              <div class="card__tags">
+                <span class="tag">Wide-Span</span>
+                <span class="tag">18m 超宽跨</span>
+                <span class="tag">高透光率</span>
+                <span class="tag">科研展馆</span>
+              </div>
+              <div class="card__links">
+                <button type="button" class="card__btn card__btn--primary" data-preview="https://liangle0709le.github.io/greenhouse-atlas/sims/widespan-greenhouse-teardown/" data-title="宽跨人字形大跨度玻璃温室">在线 3D 预览</button>
+                <a href="https://liangle0709le.github.io/greenhouse-atlas/sims/widespan-greenhouse-teardown/" target="_blank" rel="noopener" class="card__btn card__btn--ghost">新窗口打开 ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card reveal" data-cat="viz">
+            <a href="https://liangle0709le.github.io/greenhouse-atlas/sims/parral-greenhouse-teardown/" class="card__media" data-preview="https://liangle0709le.github.io/greenhouse-atlas/sims/parral-greenhouse-teardown/" data-title="阿尔梅里亚平顶索网薄膜温室（Parral）">
+              <span class="card__badge">18 · 3D可视化项目</span>
+              <img src="assets/renders/parral.webp" decoding="async" data-reference="assets/greenhouses/parral.jpg" loading="lazy" alt="阿尔梅里亚平顶索网薄膜温室 Parral 3D 拆解参考图" class="card__img" />
+              <span class="card__play"><span>点击预览 3D 交互</span></span>
+            </a>
+            <div class="card__body">
+              <h3 class="card__title">阿尔梅里亚平顶索网薄膜温室（Parral）</h3>
+              <p class="card__sub">ALMERIA PARRAL CABLE-NET HOUSE</p>
+              <p class="card__desc">西班牙“欧洲菜篮子”标志性柔性索网温室，以网格立柱、周边斜拉地锚与双层预应力钢丝网夹膜替代刚性钢拱，配屋面夏季涂白遮阳与 Enarenado 三层沙培地面。</p>
+              <div class="card__specs">
+                <div><span>尺度</span><strong>40.0m × 30.0m (1200 m²)</strong></div>
+                <div><span>标高</span><strong>边柱 3.4m / 中柱 4.2m</strong></div>
+                <div><span>覆材</span><strong>夹膜 PE + 夏季涂白遮阳</strong></div>
+                <div><span>亮点</span><strong>双层预应力钢丝张拉网架</strong></div>
+              </div>
+              <div class="card__tags">
+                <span class="tag">Parral 索网</span>
+                <span class="tag">柔性抗风</span>
+                <span class="tag">Enarenado 沙培</span>
+                <span class="tag">UNE 76208</span>
+              </div>
+              <div class="card__links">
+                <button type="button" class="card__btn card__btn--primary" data-preview="https://liangle0709le.github.io/greenhouse-atlas/sims/parral-greenhouse-teardown/" data-title="阿尔梅里亚平顶索网薄膜温室（Parral）">在线 3D 预览</button>
+                <a href="https://liangle0709le.github.io/greenhouse-atlas/sims/parral-greenhouse-teardown/" target="_blank" rel="noopener" class="card__btn card__btn--ghost">新窗口打开 ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card reveal" data-cat="viz">
+            <a href="https://liangle0709le.github.io/greenhouse-atlas/sims/nethouse-greenhouse-teardown/" class="card__media" data-preview="https://liangle0709le.github.io/greenhouse-atlas/sims/nethouse-greenhouse-teardown/" data-title="遮阳防虫网室与果树避雨棚">
+              <span class="card__badge">19 · 3D可视化项目</span>
+              <img src="assets/renders/nethouse.webp" decoding="async" data-reference="assets/greenhouses/nethouse.jpg" loading="lazy" alt="遮阳防虫网室与果树避雨棚 3D 拆解参考图" class="card__img" />
+              <span class="card__play"><span>点击预览 3D 交互</span></span>
+            </a>
+            <div class="card__body">
+              <h3 class="card__title">遮阳防虫网室与果树避雨棚</h3>
+              <p class="card__sub">SHADE/INSECT NET HOUSE &amp; RAIN SHELTER</p>
+              <p class="card__desc">左侧为张拉钢索 50 目防虫网与 60% 遮阳网室（配双门缓冲前室），右侧为四周敞开的 2 跨果树弧形避雨顶膜棚，直观对比物理防虫降温与葡萄防裂果避雨栽培。</p>
+              <div class="card__specs">
+                <div><span>尺度</span><strong>32.0m × 24.0m (768 m²)</strong></div>
+                <div><span>标高</span><strong>网室 3.8m / 避雨棚 4.2m</strong></div>
+                <div><span>覆材</span><strong>50 目防虫网 + 60% 遮阳 + 顶膜</strong></div>
+                <div><span>亮点</span><strong>网室防虫与果树避雨同场对比</strong></div>
+              </div>
+              <div class="card__tags">
+                <span class="tag">50 目防虫网室</span>
+                <span class="tag">果树避雨棚</span>
+                <span class="tag">微喷降温</span>
+                <span class="tag">轻型设施</span>
+              </div>
+              <div class="card__links">
+                <button type="button" class="card__btn card__btn--primary" data-preview="https://liangle0709le.github.io/greenhouse-atlas/sims/nethouse-greenhouse-teardown/" data-title="遮阳防虫网室与果树避雨棚">在线 3D 预览</button>
+                <a href="https://liangle0709le.github.io/greenhouse-atlas/sims/nethouse-greenhouse-teardown/" target="_blank" rel="noopener" class="card__btn card__btn--ghost">新窗口打开 ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card reveal" data-cat="viz">
+            <a href="https://liangle0709le.github.io/greenhouse-atlas/sims/leanto-greenhouse-teardown/" class="card__media" data-preview="https://liangle0709le.github.io/greenhouse-atlas/sims/leanto-greenhouse-teardown/" data-title="单坡靠墙建筑附建式温室（Lean-to）">
+              <span class="card__badge">20 · 3D可视化项目</span>
+              <img src="assets/renders/leanto.webp" decoding="async" data-reference="assets/greenhouses/leanto.jpg" loading="lazy" alt="单坡靠墙建筑附建式温室 Lean-to 3D 拆解参考图" class="card__img" />
+              <span class="card__play"><span>点击预览 3D 交互</span></span>
+            </a>
+            <div class="card__body">
+              <h3 class="card__title">单坡靠墙建筑附建式温室（Lean-to）</h3>
+              <p class="card__sub">LEAN-TO ATTACHED SUNSPACE HOUSE</p>
+              <p class="card__desc">依附主体建筑南立面砖石墙修建的单坡 23° 断桥铝玻璃阳光温室，借助墙体蓄热、蓄水热容桶与住宅余热交换口双向调温，配备无电石蜡热膨胀自动开窗器。</p>
+              <div class="card__specs">
+                <div><span>尺度</span><strong>12.0m × 4.5m (54 m²)</strong></div>
+                <div><span>标高</span><strong>靠墙 4.2m / 南檐 2.3m</strong></div>
+                <div><span>覆材</span><strong>断桥铝 + 双层中空钢化玻璃</strong></div>
+                <div><span>亮点</span><strong>住宅南墙蓄热 + 石蜡自开窗</strong></div>
+              </div>
+              <div class="card__tags">
+                <span class="tag">Lean-to 附建</span>
+                <span class="tag">被动式阳光间</span>
+                <span class="tag">无电自开窗</span>
+                <span class="tag">JGJ 26</span>
+              </div>
+              <div class="card__links">
+                <button type="button" class="card__btn card__btn--primary" data-preview="https://liangle0709le.github.io/greenhouse-atlas/sims/leanto-greenhouse-teardown/" data-title="单坡靠墙建筑附建式温室（Lean-to）">在线 3D 预览</button>
+                <a href="https://liangle0709le.github.io/greenhouse-atlas/sims/leanto-greenhouse-teardown/" target="_blank" rel="noopener" class="card__btn card__btn--ghost">新窗口打开 ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card reveal" data-cat="viz">
+            <a href="https://liangle0709le.github.io/greenhouse-atlas/sims/seawater-greenhouse-teardown/" class="card__media" data-preview="https://liangle0709le.github.io/greenhouse-atlas/sims/seawater-greenhouse-teardown/" data-title="沿海荒漠海水淡化温室">
+              <span class="card__badge">21 · 3D可视化项目</span>
+              <img src="assets/renders/seawater.webp" decoding="async" data-reference="assets/greenhouses/seawater.jpg" loading="lazy" alt="沿海荒漠海水淡化温室 3D 拆解参考图" class="card__img" />
+              <span class="card__play"><span>点击预览 3D 交互</span></span>
+            </a>
+            <div class="card__body">
+              <h3 class="card__title">沿海荒漠海水淡化温室</h3>
+              <p class="card__sub">SEAWATER DESALINATION GREENHOUSE</p>
+              <p class="card__desc">面向沿海干旱荒漠区的“种植 + 海水淡化”闭环温室：海风经前端海水湿帘降温加湿，流经种植区后再经二级蒸发与深海冷水翅片冷凝塔凝结出灌溉淡水。</p>
+              <div class="card__specs">
+                <div><span>尺度</span><strong>36.0m × 18.0m (648 m²)</strong></div>
+                <div><span>标高</span><strong>檐高 3.8m / 脊高 5.2m</strong></div>
+                <div><span>覆材</span><strong>双层红外选择性反射屋顶</strong></div>
+                <div><span>亮点</span><strong>海水湿帘降温 + 冷凝产淡水</strong></div>
+              </div>
+              <div class="card__tags">
+                <span class="tag">海水淡化</span>
+                <span class="tag">荒漠农业</span>
+                <span class="tag">水汽冷凝</span>
+                <span class="tag">生态闭环</span>
+              </div>
+              <div class="card__links">
+                <button type="button" class="card__btn card__btn--primary" data-preview="https://liangle0709le.github.io/greenhouse-atlas/sims/seawater-greenhouse-teardown/" data-title="沿海荒漠海水淡化温室">在线 3D 预览</button>
+                <a href="https://liangle0709le.github.io/greenhouse-atlas/sims/seawater-greenhouse-teardown/" target="_blank" rel="noopener" class="card__btn card__btn--ghost">新窗口打开 ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card reveal" data-cat="viz">
+            <a href="https://liangle0709le.github.io/greenhouse-atlas/sims/etfe-dome-greenhouse-teardown/" class="card__media" data-preview="https://liangle0709le.github.io/greenhouse-atlas/sims/etfe-dome-greenhouse-teardown/" data-title="ETFE 气枕膜生态穹顶温室">
+              <span class="card__badge">22 · 3D可视化项目</span>
+              <img src="assets/renders/etfe-dome.webp" decoding="async" data-reference="assets/greenhouses/etfe-dome.jpg" loading="lazy" alt="ETFE 气枕膜生态穹顶温室 3D 拆解参考图" class="card__img" />
+              <span class="card__play"><span>点击预览 3D 交互</span></span>
+            </a>
+            <div class="card__body">
+              <h3 class="card__title">ETFE 气枕膜生态穹顶温室</h3>
+              <p class="card__sub">ETFE CUSHION BIO-DOME CONSERVATORY</p>
+              <p class="card__desc">借鉴伊甸园的 Φ32m 六边形+五边形空间管桁架钢网壳，覆以三层充气透明 ETFE 气枕膜（自重仅为玻璃的 1%），内置多层次热带云雾林地形、高压造雾与空中栈道。</p>
+              <div class="card__specs">
+                <div><span>尺度</span><strong>Φ32.0m 球冠 (804 m²)</strong></div>
+                <div><span>标高</span><strong>穹顶高 14.5m 无柱大空间</strong></div>
+                <div><span>覆材</span><strong>三层充气 ETFE 透明气枕膜</strong></div>
+                <div><span>亮点</span><strong>1% 玻璃自重 + 300Pa 恒压</strong></div>
+              </div>
+              <div class="card__tags">
+                <span class="tag">ETFE 气枕膜</span>
+                <span class="tag">生态植物园</span>
+                <span class="tag">空间网壳</span>
+                <span class="tag">CECS 158</span>
+              </div>
+              <div class="card__links">
+                <button type="button" class="card__btn card__btn--primary" data-preview="https://liangle0709le.github.io/greenhouse-atlas/sims/etfe-dome-greenhouse-teardown/" data-title="ETFE 气枕膜生态穹顶温室">在线 3D 预览</button>
+                <a href="https://liangle0709le.github.io/greenhouse-atlas/sims/etfe-dome-greenhouse-teardown/" target="_blank" rel="noopener" class="card__btn card__btn--ghost">新窗口打开 ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card reveal" data-cat="viz">
+            <a href="https://liangle0709le.github.io/greenhouse-atlas/sims/rooftop-greenhouse-teardown/" class="card__media" data-preview="https://liangle0709le.github.io/greenhouse-atlas/sims/rooftop-greenhouse-teardown/" data-title="城市屋顶建筑一体化温室（BIGH）">
+              <span class="card__badge">23 · 3D可视化项目</span>
+              <img src="assets/renders/rooftop.webp" decoding="async" data-reference="assets/greenhouses/rooftop.jpg" loading="lazy" alt="城市屋顶建筑一体化温室 BIGH 3D 拆解参考图" class="card__img" />
+              <span class="card__play"><span>点击预览 3D 交互</span></span>
+            </a>
+            <div class="card__body">
+              <h3 class="card__title">城市屋顶建筑一体化温室（BIGH）</h3>
+              <p class="card__sub">BUILDING-INTEGRATED ROOFTOP HOUSE</p>
+              <p class="card__desc">架设于城市商业建筑混凝土屋面与荷载分配梁之上，通过竖井换热机组捕获楼体排出的余热与富 CO₂ 废气，同时收集屋面雨水灌溉，实现“零食物里程”城市农业。</p>
+              <div class="card__specs">
+                <div><span>尺度</span><strong>24.0m × 16.0m (384 m²)</strong></div>
+                <div><span>标高</span><strong>楼顶加建 · 脊高 4.8m</strong></div>
+                <div><span>覆材</span><strong>轻量化防风铝合金钢化玻璃</strong></div>
+                <div><span>亮点</span><strong>建筑余热/CO₂ 竖井耦合</strong></div>
+              </div>
+              <div class="card__tags">
+                <span class="tag">城市屋顶农业</span>
+                <span class="tag">建筑余热耦合</span>
+                <span class="tag">雨水集蓄</span>
+                <span class="tag">GB 50009</span>
+              </div>
+              <div class="card__links">
+                <button type="button" class="card__btn card__btn--primary" data-preview="https://liangle0709le.github.io/greenhouse-atlas/sims/rooftop-greenhouse-teardown/" data-title="城市屋顶建筑一体化温室（BIGH）">在线 3D 预览</button>
+                <a href="https://liangle0709le.github.io/greenhouse-atlas/sims/rooftop-greenhouse-teardown/" target="_blank" rel="noopener" class="card__btn card__btn--ghost">新窗口打开 ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card reveal" data-cat="viz">
+            <a href="https://liangle0709le.github.io/greenhouse-atlas/sims/aquaponics-greenhouse-teardown/" class="card__media" data-preview="https://liangle0709le.github.io/greenhouse-atlas/sims/aquaponics-greenhouse-teardown/" data-title="鱼菜共生生态循环温室（Aquaponics）">
+              <span class="card__badge">24 · 3D可视化项目</span>
+              <img src="assets/renders/aquaponics.webp" decoding="async" data-reference="assets/greenhouses/aquaponics.jpg" loading="lazy" alt="鱼菜共生生态循环温室 Aquaponics 3D 拆解参考图" class="card__img" />
+              <span class="card__play"><span>点击预览 3D 交互</span></span>
+            </a>
+            <div class="card__body">
+              <h3 class="card__title">鱼菜共生生态循环温室（Aquaponics）</h3>
+              <p class="card__sub">AQUAPONICS RECIRCULATING HOUSE</p>
+              <p class="card__desc">集 6 座 RAS 圆形高密度养鱼池、旋流沉淀、微滤机、MBBR 生物硝化滤池、DWC 深水浮筏水培池与陶粒潮汐床于一室，实现“养鱼不换水、种菜不施肥”与 92%+ 节水。</p>
+              <div class="card__specs">
+                <div><span>尺度</span><strong>30.0m × 16.0m (480 m²)</strong></div>
+                <div><span>标高</span><strong>檐高 3.6m / 脊高 5.1m</strong></div>
+                <div><span>覆材</span><strong>双跨保温中空阳光板/玻璃</strong></div>
+                <div><span>亮点</span><strong>6 座 RAS 鱼池 + MBBR 硝化</strong></div>
+              </div>
+              <div class="card__tags">
+                <span class="tag">鱼菜共生</span>
+                <span class="tag">RAS 循环水</span>
+                <span class="tag">DWC 深水浮筏</span>
+                <span class="tag">节水 92%+</span>
+              </div>
+              <div class="card__links">
+                <button type="button" class="card__btn card__btn--primary" data-preview="https://liangle0709le.github.io/greenhouse-atlas/sims/aquaponics-greenhouse-teardown/" data-title="鱼菜共生生态循环温室（Aquaponics）">在线 3D 预览</button>
+                <a href="https://liangle0709le.github.io/greenhouse-atlas/sims/aquaponics-greenhouse-teardown/" target="_blank" rel="noopener" class="card__btn card__btn--ghost">新窗口打开 ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card reveal" data-cat="viz">
+            <a href="https://liangle0709le.github.io/greenhouse-atlas/sims/celss-greenhouse-teardown/" class="card__media" data-preview="https://liangle0709le.github.io/greenhouse-atlas/sims/celss-greenhouse-teardown/" data-title="极地 / 太空受控生态温室（CELSS）">
+              <span class="card__badge">25 · 3D可视化项目</span>
+              <img src="assets/renders/celss.webp" decoding="async" data-reference="assets/greenhouses/celss.jpg" loading="lazy" alt="极地太空受控生态温室 CELSS 3D 拆解参考图" class="card__img" />
+              <span class="card__play"><span>点击预览 3D 交互</span></span>
+            </a>
+            <div class="card__body">
+              <h3 class="card__title">极地 / 太空受控生态温室（CELSS）</h3>
+              <p class="card__sub">POLAR / SPACE CELSS BIO-MODULE</p>
+              <p class="card__desc">参考南极 EDEN ISS 与深空基地构型，采用高架防风雪双气密对接舱、前置气闸与外部深冷散热翼，舱内以 4 层高压气雾培与水冷 LED 抵御 -45°C 严寒，水闭环回收 98%+。</p>
+              <div class="card__specs">
+                <div><span>尺度</span><strong>16.0m × 6.0m (96 m²)</strong></div>
+                <div><span>标高</span><strong>高架防风雪双气密对接舱</strong></div>
+                <div><span>覆材</span><strong>超厚保温承压气密舱体</strong></div>
+                <div><span>亮点</span><strong>98% 水闭环 + 4 层气雾培</strong></div>
+              </div>
+              <div class="card__tags">
+                <span class="tag">CELSS / EDEN ISS</span>
+                <span class="tag">高压气雾培</span>
+                <span class="tag">水冷散热翼</span>
+                <span class="tag">98% 水回收</span>
+              </div>
+              <div class="card__links">
+                <button type="button" class="card__btn card__btn--primary" data-preview="https://liangle0709le.github.io/greenhouse-atlas/sims/celss-greenhouse-teardown/" data-title="极地 / 太空受控生态温室（CELSS）">在线 3D 预览</button>
+                <a href="https://liangle0709le.github.io/greenhouse-atlas/sims/celss-greenhouse-teardown/" target="_blank" rel="noopener" class="card__btn card__btn--ghost">新窗口打开 ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card reveal" data-cat="patent">
+            <a href="https://liangle0709le.github.io/greenhouse-atlas/sims/leafy-veg-closed-loop-teardown/" class="card__media" data-preview="https://liangle0709le.github.io/greenhouse-atlas/sims/leafy-veg-closed-loop-teardown/" data-title="叶菜立体闭环栽培生产系统">
+              <span class="card__badge">26 · 专利项目</span>
+              <img src="assets/renders/leafy-veg.webp" decoding="async" data-reference="assets/greenhouses/leafy-veg.jpg" loading="lazy" alt="定植-栽培-采收一体叶菜立体闭环栽培生产系统专利 3D 拆解参考图" class="card__img" />
+              <span class="card__play"><span>点击预览 3D 交互</span></span>
+            </a>
+            <div class="card__body">
+              <h3 class="card__title">叶菜立体闭环栽培生产系统</h3>
+              <p class="card__sub">PATENT CN 121587206 A · CLOSED-LOOP CULTIVATION</p>
+              <p class="card__desc">基于南京农业大学发明专利 CN 121587206 A 构建的 3D 交互式拆解与工艺仿真网页，演示「口」字形闭环产线、龙门双机械手四步上架与「顶-取」接力采收全流程。</p>
+              <div class="card__specs">
+                <div><span>专利号</span><strong>CN 121587206 A</strong></div>
+                <div><span>规模</span><strong>8 排 × 7 层 A 字架 (784 板)</strong></div>
+                <div><span>节拍</span><strong>协同效率 480 盘/h</strong></div>
+                <div><span>亮点</span><strong>双机械手「顶-取」接力采收</strong></div>
+              </div>
+              <div class="card__tags">
+                <span class="tag">发明专利</span>
+                <span class="tag">Three.js</span>
+                <span class="tag">四连杆机械手</span>
+                <span class="tag">口字闭环产线</span>
+              </div>
+              <div class="card__links">
+                <button type="button" class="card__btn card__btn--primary" data-preview="https://liangle0709le.github.io/greenhouse-atlas/sims/leafy-veg-closed-loop-teardown/" data-title="叶菜立体闭环栽培生产系统">在线 3D 预览</button>
+                <a href="https://liangle0709le.github.io/greenhouse-atlas/sims/leafy-veg-closed-loop-teardown/" target="_blank" rel="noopener" class="card__btn card__btn--ghost">新窗口打开 ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article id="binjiang-drive" class="card reveal" data-cat="interactive">
+            <a href="https://liangle0709le.github.io/binjiang-drive/" class="card__media" target="_blank" rel="noopener" data-cursor="进入游戏" aria-label="进入游戏《滨江漫游》（新窗口）">
+              <img src="assets/renders/binjiang-drive.webp" class="card__img" alt="图书馆南广场前的绿色越野车" loading="lazy" decoding="async" />
+            </a>
+            <div class="card__body">
+              <p class="card__sub">27 · 第一人称校园探索游戏</p>
+              <h3 class="card__title">滨江漫游</h3>
+              <p class="card__desc">从南京农业大学滨江校区图书馆出发，步行或驾车探索校园，沿途收集麦穗、拍下风景。</p>
+              <div class="card__links">
+                <a href="https://liangle0709le.github.io/binjiang-drive/" target="_blank" rel="noopener" class="card__btn card__btn--primary">进入游戏 ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article id="digital-farm" class="card reveal" data-cat="interactive">
+            <a href="https://liangle0709le.github.io/Vegetation/" class="card__media" target="_blank" rel="noopener" data-cursor="打开课堂" aria-label="打开课堂《数字农田》（新窗口）">
+              <img src="assets/renders/digital-farm.webp" class="card__img" alt="农田里的麦穗、拖拉机与玻璃温室" loading="lazy" decoding="async" />
+            </a>
+            <div class="card__body">
+              <p class="card__sub">28 · 农业通识科普平台</p>
+              <h3 class="card__title">数字农田</h3>
+              <p class="card__desc">观察 50 种作物的生长，探索 18 种农业设施，对照实拍照片辨认病虫害。</p>
+              <div class="card__links">
+                <a href="https://liangle0709le.github.io/Vegetation/" target="_blank" rel="noopener" class="card__btn card__btn--primary">打开课堂 ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article id="grapes" class="card reveal" data-cat="video">
+            <a href="https://weixin.qq.com/sph/A25qF9WKlz" target="_blank" rel="noopener noreferrer" class="card__media" data-cursor="视频号观看" aria-label="在微信视频号观看《葡萄成熟时》">
+              <span class="card__badge">38 · 程序化视频</span>
+              <img src="assets/videos/grapes.webp" decoding="async" alt="" class="card__img" loading="lazy" />
+              <span class="film-duration">04:40</span>
+            </a>
+            <div class="card__body">
+              <h3 class="card__title">葡萄成熟时</h3>
+              <p class="card__desc">冬至主题像素风 MV</p>
+              <div class="card__links">
+                <a href="https://weixin.qq.com/sph/A25qF9WKlz" target="_blank" rel="noopener noreferrer" class="card__btn card__btn--primary">微信视频号观看 ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article id="rescue" class="card reveal" data-cat="video">
+            <a href="https://weixin.qq.com/sph/A83VOF5rjW" target="_blank" rel="noopener noreferrer" class="card__media" data-cursor="视频号观看" aria-label="在微信视频号观看《如果〈拯救〉是一款 RPG 游戏》">
+              <span class="card__badge">37 · 程序化视频</span>
+              <img src="assets/videos/rescue.webp" decoding="async" alt="" class="card__img" loading="lazy" />
+            </a>
+            <div class="card__body">
+              <h3 class="card__title">如果《拯救》是一款 RPG 游戏</h3>
+              <p class="card__desc">像素风 RPG 叙事短片</p>
+              <div class="card__links">
+                <a href="https://weixin.qq.com/sph/A83VOF5rjW" target="_blank" rel="noopener noreferrer" class="card__btn card__btn--primary">微信视频号观看 ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article id="yibi" class="card reveal" data-cat="video">
+            <a href="https://weixin.qq.com/sph/AujC8clWcT" target="_blank" rel="noopener noreferrer" class="card__media" data-cursor="视频号观看" aria-label="在微信视频号观看《译笔之重》">
+              <span class="card__badge">36 · 程序化视频</span>
+              <img src="assets/videos/yibi.webp" decoding="async" alt="" class="card__img" loading="lazy" />
+            </a>
+            <div class="card__body">
+              <h3 class="card__title">译笔之重</h3>
+              <p class="card__desc">国家公祭日纪念短片</p>
+              <div class="card__links">
+                <a href="https://weixin.qq.com/sph/AujC8clWcT" target="_blank" rel="noopener noreferrer" class="card__btn card__btn--primary">微信视频号观看 ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card reveal" data-cat="video">
+            <a href="https://weixin.qq.com/sph/AwY9gwYeyb" target="_blank" rel="noopener noreferrer" class="card__media" data-cursor="视频号观看" aria-label="在微信视频号观看《归田》">
+              <span class="card__badge">29 · 程序化视频</span>
+              <img src="assets/videos/guitian.webp" decoding="async" alt="" class="card__img" loading="lazy" />
+              <span class="film-duration">00:48</span>
+            </a>
+            <div class="card__body">
+              <h3 class="card__title">归田</h3>
+              <p class="card__desc">人文与社会发展学院</p>
+              <div class="card__links">
+                <a href="https://weixin.qq.com/sph/AwY9gwYeyb" target="_blank" rel="noopener noreferrer" class="card__btn card__btn--primary">微信视频号观看 ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card reveal" data-cat="video">
+            <a href="https://weixin.qq.com/sph/AL7aIPVNy4" target="_blank" rel="noopener noreferrer" class="card__media" data-cursor="视频号观看" aria-label="在微信视频号观看《未来吃什么》">
+              <span class="card__badge">30 · 程序化视频</span>
+              <img src="assets/videos/future.webp" decoding="async" alt="" class="card__img" loading="lazy" />
+              <span class="film-duration">00:30</span>
+            </a>
+            <div class="card__body">
+              <h3 class="card__title">未来吃什么</h3>
+              <p class="card__desc">食品科技学院</p>
+              <div class="card__links">
+                <a href="https://weixin.qq.com/sph/AL7aIPVNy4" target="_blank" rel="noopener noreferrer" class="card__btn card__btn--primary">微信视频号观看 ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card reveal" data-cat="video">
+            <a href="https://weixin.qq.com/sph/A2JoPIzCEp" target="_blank" rel="noopener noreferrer" class="card__media" data-cursor="视频号观看" aria-label="在微信视频号观看《一叶之间》">
+              <span class="card__badge">31 · 程序化视频</span>
+              <img src="assets/videos/leaf.webp" decoding="async" alt="" class="card__img" loading="lazy" />
+              <span class="film-duration">01:30</span>
+            </a>
+            <div class="card__body">
+              <h3 class="card__title">一叶之间</h3>
+              <p class="card__desc">植物保护学院</p>
+              <div class="card__links">
+                <a href="https://weixin.qq.com/sph/A2JoPIzCEp" target="_blank" rel="noopener noreferrer" class="card__btn card__btn--primary">微信视频号观看 ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card reveal" data-cat="video">
+            <a href="https://weixin.qq.com/sph/AL0VAB9o5a" target="_blank" rel="noopener noreferrer" class="card__media" data-cursor="视频号观看" aria-label="在微信视频号观看《万物有理》">
+              <span class="card__badge">32 · 程序化视频</span>
+              <img src="assets/videos/science.webp" decoding="async" alt="" class="card__img" loading="lazy" />
+              <span class="film-duration">00:30</span>
+            </a>
+            <div class="card__body">
+              <h3 class="card__title">万物有理</h3>
+              <p class="card__desc">理学院</p>
+              <div class="card__links">
+                <a href="https://weixin.qq.com/sph/AL0VAB9o5a" target="_blank" rel="noopener noreferrer" class="card__btn card__btn--primary">微信视频号观看 ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article id="field" class="card reveal" data-cat="video">
+            <a href="https://weixin.qq.com/sph/AWRQog7lNE" class="card__media" target="_blank" rel="noopener noreferrer" data-cursor="视频号观看" aria-label="在微信视频号观看《Field 的下一种释义》">
+              <span class="card__badge">33 · 程序化视频</span>
+              <img src="assets/videos/field.webp" decoding="async" alt="" class="card__img" loading="lazy" />
+              <span class="film-duration">00:30</span>
+            </a>
+            <div class="card__body">
+              <h3 class="card__title">Field 的下一种释义</h3>
+              <p class="card__desc">外国语学院</p>
+              <div class="card__links">
+                <a href="https://weixin.qq.com/sph/AWRQog7lNE" target="_blank" rel="noopener noreferrer" class="card__btn card__btn--primary">微信视频号观看 ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article id="insight" class="card reveal" data-cat="video">
+            <a href="https://weixin.qq.com/sph/AgWCgJqbl3" target="_blank" rel="noopener noreferrer" class="card__media" data-cursor="视频号观看" aria-label="在微信视频号观看《瞳境》">
+              <span class="card__badge">34 · 程序化视频</span>
+              <img src="assets/videos/insight.webp" decoding="async" alt="" class="card__img" loading="lazy" />
+              <span class="film-duration">00:43</span>
+            </a>
+            <div class="card__body">
+              <h3 class="card__title">瞳境</h3>
+              <p class="card__desc">动物医学院</p>
+              <div class="card__links">
+                <a href="https://weixin.qq.com/sph/AgWCgJqbl3" target="_blank" rel="noopener noreferrer" class="card__btn card__btn--primary">微信视频号观看 ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article id="cast-field" class="card reveal" data-cat="video">
+            <a href="https://weixin.qq.com/sph/AiwAt0Lixr" target="_blank" rel="noopener noreferrer" class="card__media" data-cursor="视频号观看" aria-label="在微信视频号观看《原野有声》">
+              <span class="card__badge">35 · 程序化视频</span>
+              <img src="assets/videos/cast-field.webp" decoding="async" alt="" class="card__img" loading="lazy" />
+              <span class="film-duration">00:46</span>
+            </a>
+            <div class="card__body">
+              <h3 class="card__title">原野有声</h3>
+              <p class="card__desc">动物科技学院</p>
+              <div class="card__links">
+                <a href="https://weixin.qq.com/sph/AiwAt0Lixr" target="_blank" rel="noopener noreferrer" class="card__btn card__btn--primary">微信视频号观看 ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article id="seed-adventure" class="card reveal" data-cat="video">
+            <a href="https://weixin.qq.com/sph/AoPaura5ZF" target="_blank" rel="noopener noreferrer" class="card__media" data-cursor="视频号观看" aria-label="在微信视频号观看《一粒种子的冒险》">
+              <span class="card__badge">39 · 程序化视频</span>
+              <img src="assets/videos/seed-adventure.webp" decoding="async" alt="像素风稻田与温室间，戴草帽的角色走向木桥" class="card__img" loading="lazy" />
+              <span class="film-duration">01:00</span>
+            </a>
+            <div class="card__body">
+              <h3 class="card__title">一粒种子的冒险</h3>
+              <p class="card__desc">农学院</p>
+              <div class="card__links">
+                <a href="https://weixin.qq.com/sph/AoPaura5ZF" target="_blank" rel="noopener noreferrer" class="card__btn card__btn--primary">微信视频号观看 ↗</a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    
+    <div id="education" aria-hidden="true"></div>
+    <section id="about" class="section">
+      <div class="container">
+        <h2 class="section__title reveal">
+          <span class="section__no">02 / ABOUT ME</span>
+          <span class="section__cn">关于我</span>
+        </h2>
+        <div class="about reveal">
+          <img src="assets/avatar.jpg" alt="梁家浩" class="portrait" loading="lazy" />
+          <div class="profile">
+            <div class="profile__heading">
+              <h3>南京农业大学</h3>
+              <span><time datetime="2024-09">2024.09</time> – 至今</span>
+            </div>
+            <p>设施农业科学与工程 · 本科在读</p>
+            <dl>
+              <div><dt>主修课程</dt><dd>工程制图、工程力学、农业设施环境工程学、农业设施设计</dd></div>
+              <div><dt>会员身份</dt><dd>中国机械工程协会会员</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section id="experience" class="section section--alt">
+      <div class="container">
+        <h2 class="section__title reveal">
+          <span class="section__no">03 / EXPERIENCE</span>
+          <span class="section__cn">个人经历</span>
+        </h2>
+        <div class="experience-grid">
+          <div class="experience-group" id="research">
+            <h3>科研项目</h3>
+            <details class="entry" open>
+              <summary>
+                <span class="entry-meta">2025.09 – 至今</span>
+                <strong>国家级 SRT 科研项目 · 新型耐阴作物大棚设计与优化</strong>
+              </summary>
+              <div class="timeline__body">
+                <p class="timeline__role">角色：项目成员</p>
+                <p>参与耐阴作物栽培大棚遮阳方案优选，基于 6 组遮阳率/颜色对比试验（2025.09–10 实测温光数据）确定 75% 黑色遮阳网为最优；参与大棚结构设计与参数化建模，基于烟囱效应（热压通风）完成大跨度不对称坡屋面构型设计。</p>
+              </div>
+            </details>
+            <details class="entry">
+              <summary>
+                <span class="entry-meta">2025.06 – 2025.12</span>
+                <strong>论文 · 高温干旱背景下植物病害防控策略优化研究</strong>
+              </summary>
+              <div class="timeline__body">
+                <p class="timeline__role">角色：第二作者</p>
+                <p>参与梳理高温干旱（干热风）对植物病害发生规律的机制，归纳「病菌扩散加速—植物抗性下降—常规用药失效」连锁效应；参与构建干热环境植物病害「三位一体」防控优化框架（提升抗逆能力、生态精准防控、化学用药优化）。</p>
+              </div>
+            </details>
+            <details class="entry">
+              <summary>
+                <span class="entry-meta">2024 年 11 月 – 2026 年 1 月</span>
+                <strong>专利 · 定植-栽培-采收一体的叶菜立体闭环栽培生产系统</strong>
+              </summary>
+              <div class="timeline__body">
+                <p class="timeline__role">角色：成员（专利）</p>
+                <p>参与「定植-栽培-采收一体」的叶菜立体闭环栽培生产系统专利研发，覆盖从定植、栽培到采收的闭环流程设计。</p>
+              </div>
+            </details>
+          </div>
+          <div class="experience-group" id="leadership">
+            <h3>校园任职</h3>
+            <details class="entry" open>
+              <summary>
+                <span class="entry-meta">校团委 · 大学生艺术团</span>
+                <strong>麦浪合唱团 · 副团长兼指挥</strong>
+              </summary>
+              <div class="timeline__body">
+                <ul class="timeline__points">
+                  <li>担任合唱团副团长兼指挥，负责团队日常排练计划制定、声部训练指导及演出曲目编排，提升团队整体演唱水平与艺术表现力。</li>
+                  <li>以演员 / 节目负责人身份参与省级、校级演出 15 场，具备丰富的舞台实践与大型活动执行经验。</li>
+                  <li>在「桑陌雩歌 春野和鸣」南京农业大学麦浪合唱团专场音乐会中担任指挥与艺术总监，统筹整场音乐会的台本设计，负责从策划到演出的全流程管理。</li>
+                </ul>
+              </div>
+            </details>
+            <details class="entry">
+              <summary>
+                <span class="entry-meta">园艺学院 · 社团联合会</span>
+                <strong>副部长</strong>
+              </summary>
+              <div class="timeline__body">
+                <ul class="timeline__points">
+                  <li>协助部长统筹社团招新、学术沙龙、趣味园艺体验等全年各类活动的落地执行，协调 3 个以上社团分工对接，保障活动参与人数与现场满意度达标。</li>
+                  <li>协同管理社联下辖 8 个社团的日常运营，负责活动备案审核、经费审批及年度考核等事务，规范社团管理流程。</li>
+                  <li>承担社团与学院、校社联及校外合作单位的沟通对接工作，联动校外园艺相关商家与行业机构拓展活动资源，丰富活动供给形式，提升社团活动影响力。</li>
+                </ul>
+              </div>
+            </details>
+            <details class="entry">
+              <summary>
+                <span class="entry-meta">园艺学院 · 设施 241 班</span>
+                <strong>班长</strong>
+              </summary>
+              <div class="timeline__body">
+                <ul class="timeline__points">
+                  <li>在2024-2025学年担任设施241班班长</li>
+                </ul>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section id="honors" class="section">
+      <div class="container">
+        <h2 class="section__title reveal">
+          <span class="section__no">04 / HONORS</span>
+          <span class="section__cn">个人荣誉</span>
+        </h2>
+        <div class="honors">
+          <div class="honor-group reveal">
+            <h3 class="honor-group__title"><span class="honor-level honor-level--national">国家级</span></h3>
+            <ul class="honor-list">
+              <li>2025 年第五届全国大学生技术创新创业大赛<span class="honor-award">全国一等奖</span></li>
+              <li>2026 年第十二届全国大学生物理实验竞赛（创新）<span class="honor-award">全国二等奖</span></li>
+              <li>第 12 届萌番姬杯国际大学生农创大赛<span class="honor-award">全国二等奖</span></li>
+              <li>2026 年 MCM/ICM（美国大学生数学建模竞赛）<span class="honor-award">S 奖</span></li>
+              <li>2025 年联合国粮农组织全球青年峰会<span class="honor-award">优秀志愿者</span></li>
+            </ul>
+          </div>
+          <div class="honor-group reveal">
+            <h3 class="honor-group__title"><span class="honor-level honor-level--provincial">省级</span></h3>
+            <ul class="honor-list">
+              <li>2026 年江苏省第八届大学生艺术展演声乐（合唱甲组）<span class="honor-award">特等奖</span></li>
+              <li>第六届「美丽中国，我是行动者」江苏省大学生生态环境知识竞赛<span class="honor-award">三等奖</span></li>
+              <li>2026 年第二十三届江苏省高校大学生物理与实验科技作品创新竞赛<span class="honor-award">三等奖</span></li>
+            </ul>
+          </div>
+          <div class="honor-group reveal">
+            <h3 class="honor-group__title"><span class="honor-level honor-level--school">校级</span></h3>
+            <ul class="honor-list">
+              <li>第十五届「挑战杯」中国大学生创业计划竞赛校赛<span class="honor-award">银奖</span></li>
+              <li>2026 年（第 19 届）中国大学生计算机设计大赛校赛<span class="honor-award">二等奖</span></li>
+              <li>南京农业大学第一届「YOUNG 先锋—学生干部技能大比拼」<span class="honor-award">一等奖</span></li>
+              <li>南京农业大学第十届「『美丽乡村』建设发展规划大赛」<span class="honor-award">二等奖</span></li>
+              <li>南京农业大学第二届「植物生产类专业本科专业技能大赛」<span class="honor-award">优秀奖</span></li>
+              <li>南京农业大学 2025–2026 学年<span class="honor-award">优秀志愿者</span></li>
+              <li>南京农业大学 2024–2025 学年<span class="honor-award">优秀学生干部</span></li>
+              <li>南京农业大学 2024–2025 学年<span class="honor-award">优秀志愿者</span></li>
+              <li>南京农业大学 2024–2025 学年<span class="honor-award">优秀共青团员</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section id="skills" class="section">
+      <div class="container">
+        <h2 class="section__title reveal">
+          <span class="section__no">05 / SKILLS</span>
+          <span class="section__cn">技能</span>
+        </h2>
+        <div class="skill-grid reveal">
+          <div class="skill-card">
+            <div class="skill-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg></div>
+            <span class="skill-card__name">天正建筑</span>
+            <span class="skill-card__en">Tianzheng BIM</span>
+          </div>
+          <div class="skill-card">
+            <div class="skill-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 6-9 14L3 8l9-6zM3 8h18M12 2v20"/></svg></div>
+            <span class="skill-card__name">AutoCAD</span>
+            <span class="skill-card__en">2D Drafting</span>
+          </div>
+          <div class="skill-card">
+            <div class="skill-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 5v10l-9 5-9-5V7l9-5zM3 7l9 5 9-5M12 12v10"/></svg></div>
+            <span class="skill-card__name">SketchUp</span>
+            <span class="skill-card__en">3D Modeling</span>
+          </div>
+          <div class="skill-card">
+            <div class="skill-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg></div>
+            <span class="skill-card__name">SolidWorks</span>
+            <span class="skill-card__en">Mechanical CAD</span>
+          </div>
+          <div class="skill-card">
+            <div class="skill-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M17 9h4M3 15h4M17 15h4M10 9.5l5 2.5-5 2.5v-5z"/></svg></div>
+            <span class="skill-card__name">程序化动画制作</span>
+            <span class="skill-card__en">Procedural Animation</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section id="contact" class="section section--alt">
+      <div class="container">
+        <h2 class="section__title reveal">
+          <span class="section__no">06 / CONTACT</span>
+          <span class="section__cn">联系我</span>
+        </h2>
+        <div class="contact reveal">
+          <p>欢迎通过以下方式与我联系：</p>
+          <div class="contact__cards">
+            <a href="mailto:14824129@stu.njau.edu.cn" class="contact-card">
+              <span class="contact-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 6l10 7 10-7"/></svg></span>
+              <span class="contact-card__body"><span class="contact-card__label">邮箱 EMAIL</span><span class="contact-card__value">14824129@stu.njau.edu.cn</span></span>
+              <span class="contact-card__arrow">↗</span>
+            </a>
+            <a href="https://github.com/Liangle0709le" target="_blank" rel="noopener" class="contact-card">
+              <span class="contact-card__icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49v-1.9c-2.78.62-3.37-1.2-3.37-1.2-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.64-1.38-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.4 9.4 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.05.36.32.68.94.68 1.9v2.82c0 .27.18.59.69.49A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg></span>
+              <span class="contact-card__body"><span class="contact-card__label">GitHub</span><span class="contact-card__value">github.com/Liangle0709le</span></span>
+              <span class="contact-card__arrow">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  
+  <div class="preview-modal" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="previewTitle" aria-hidden="true">
+    <div class="preview-modal__box">
+      <div class="preview-modal__bar">
+        <span class="preview-modal__title" id="previewTitle">3D 交互式预览</span>
+        <div class="preview-modal__actions">
+          <a id="previewOpen" href="#" target="_blank" rel="noopener" class="card__btn card__btn--primary">新窗口全屏打开 ↗</a>
+          <button type="button" id="previewClose" class="card__btn card__btn--ghost" aria-label="关闭预览">✕ 关闭</button>
+        </div>
+      </div>
+      <div class="preview-modal__stage">
+        <div class="preview-modal__loading" id="previewLoading">正在加载 3D 交互模拟器…</div>
+        <iframe class="preview-modal__frame" id="previewFrame" title="温室 3D 交互式拆解预览" loading="eager"></iframe>
+      </div>
+    </div>
+  </div>
+
+  
+  <button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© <span id="year">2026</span> 梁家浩 · 托管于 GitHub Pages</p>
+    </div>
+  </footer>
+
+  <script src="static/app.js?v=1"></script>
+  <script defer src="static/gallery.js?v=1"></script>
+  <script defer src="static/pointer.js?v=1"></script>
+</body>
+</html>
